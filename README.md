@@ -88,3 +88,29 @@ src/
 ├── app.js          # Express app setup
 └── server.js       # Server entry point
 ```
+
+## Deployment
+
+This project includes automated CI/CD deployment using GitHub Actions.
+
+### Quick Deployment Setup
+
+1. **Set up your server** (run once):
+   ```bash
+   # Copy setup script to server
+   scp scripts/setup-server.sh user@server:~/
+   
+   # SSH and run setup
+   ssh user@server
+   ./setup-server.sh
+   ```
+
+2. **Configure GitHub Secrets**:
+   - `SERVER_HOST` - Your server IP/hostname
+   - `SERVER_USERNAME` - SSH username
+   - `SERVER_SSH_KEY` - Private SSH key
+   - `DEPLOY_PATH` - App directory path
+
+3. **Deploy**: Push to `develop` branch - deployment happens automatically!
+
+For detailed deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
